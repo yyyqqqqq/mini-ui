@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "Vue.volar",
+    "usernamehw.errorlens"
+  ],
+  "unwantedRecommendations": [
+    "octref.vetur"
+  ]
+}

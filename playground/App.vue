@@ -1,0 +1,67 @@
+<script setup lang="ts">
+import { Button } from '../src/index'
+</script>
+
+<template>
+  <div class="page">
+    <h1>Mini UI</h1>
+    <h2>Button · 类型</h2>
+    <div class="row">
+      <Button>默认</Button>
+      <Button type="primary">主要</Button>
+      <Button type="danger">危险</Button>
+      <Button type="text">文字</Button>
+    </div>
+    <h2>Button · 尺寸</h2>
+    <div class="row">
+      <Button size="small" type="primary">小</Button>
+      <Button type="primary">中</Button>
+      <Button size="large" type="primary">大</Button>
+    </div>
+    <h2>Button · 禁用</h2>
+    <div class="row">
+      <Button disabled>禁用</Button>
+      <Button type="primary" disabled>禁用的主要</Button>
+    </div>
+    <h2>Input · 类型</h2>
+    <div class="row">
+      
+    </div>
+  </div>
+</template>
+
+<style>
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 内容区：固定最大宽度 + 左右自动外边距 = 水平居中 */
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.page h1 {
+  margin: 0 0 28px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.page h2 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* 只有按钮这一层用 flex */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+</style>

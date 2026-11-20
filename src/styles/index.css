@@ -1,0 +1,28 @@
+:root {
+  --mini-color-primary: #3b82f6;
+  --mini-color-primary-hover: #2563eb;
+  --mini-color-primary-active: #1d4ed8;
+  --mini-color-danger: #ef4444;
+  --mini-color-danger-hover: #dc2626;
+  --mini-color-text: #1f2937;
+  --mini-color-text-inverse: #ffffff;
+  --mini-color-border: #d1d5db;
+  --mini-color-disabled-bg: #f3f4f6;
+  --mini-color-disabled-text: #9ca3af;
+
+  --mini-radius: 6px;
+  --mini-font-size-s: 12px;
+  --mini-font-size-m: 14px;
+  --mini-font-size-l: 16px;
+  --mini-transition: 0.15s ease;
+}
+
+.mini-spin {
+  animation: mini-spin 0.8s linear infinite;
+}
+
+@keyframes mini-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

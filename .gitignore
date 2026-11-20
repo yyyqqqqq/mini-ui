@@ -1,0 +1,17 @@
+# 依赖
+node_modules
+
+# 构建产物
+dist
+
+# 编辑器
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.local
+
+# 日志
+*.log
+
+# 本地备份，不进版本库
+archive
