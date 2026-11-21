@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ButtonProps } from './type'
+import type { ButtonProps } from './types'
 
 defineOptions({ name: 'MiniButton' })
 

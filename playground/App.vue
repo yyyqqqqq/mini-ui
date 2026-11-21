@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { Button } from '../src/index'
+import { Button, Input } from '../src/index'
+import { ref } from 'vue'
+const name = ref('')
+const maxlength = 10
 </script>
 
 <template>
@@ -24,8 +27,9 @@ import { Button } from '../src/index'
       <Button type="primary" disabled>禁用的主要</Button>
     </div>
     <h2>Input · 类型</h2>
-    <div class="row">
-      
+    <div class="input-demo">
+      <Input v-model="name" placeholder="请输入内容" clearable :maxlength="maxlength" />
+      <span class="input-count">{{ name.length }}/{{ maxlength }}</span>
     </div>
   </div>
 </template>
@@ -51,7 +55,7 @@ body {
 }
 
 .page h2 {
-  margin: 0 0 12px;
+  margin: 32px 0 12px;
   font-size: 13px;
   font-weight: 500;
   color: #6b7280;
@@ -63,5 +67,21 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+}
+
+/* 输入框 + 字数：竖排 */
+.input-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 320px;
+}
+
+/* 字数靠右，小字灰色 */
+.input-count {
+  align-self: flex-end;
+  font-size: 12px;
+  line-height: 1;
+  color: #9ca3af;
 }
 </style>

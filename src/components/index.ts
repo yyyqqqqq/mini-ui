@@ -1,5 +1,5 @@
 // 每写完一个组件，在这里加一行导出：
 export * from './button'
-// export * from './input'
+export * from './input'
 // export * from './tag'
 // export * from './switch'
