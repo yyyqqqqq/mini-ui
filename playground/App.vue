@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { Button, Input } from '../src/index'
+import { Button, Input, Tag} from '../src/index'
 import { ref } from 'vue'
 const name = ref('')
 const maxlength = 10
+const tags = ref(['Vue3', 'TypeScript', 'Vite'])
+
+function removeTag(index: number) {
+  tags.value.splice(index, 1)
+}
+
 </script>
 
 <template>
@@ -31,6 +37,36 @@ const maxlength = 10
       <Input v-model="name" placeholder="请输入内容" clearable :maxlength="maxlength" />
       <span class="input-count">{{ name.length }}/{{ maxlength }}</span>
     </div>
+    <h2>Tag · 类型</h2>
+    <div class="row">
+      <!-- <Tag>默认</Tag>
+      <Tag type="primary">主要</Tag>
+      <Tag type="success" size="small">成功</Tag>
+      <Tag type="warning" size="large">警告</Tag> -->
+      <Tag>默认</Tag>
+      <Tag type="primary">主要</Tag>
+      <Tag type="success">成功</Tag>
+      <Tag type="warning">警告</Tag>
+    </div>
+    <h2>Tag · 尺寸</h2>
+    <div class="row">
+      <Tag size="small">小</Tag>
+      <Tag>中</Tag>
+      <Tag size="large">大</Tag>
+    </div>
+    <h2>Tag · 可关闭</h2>
+<div class="row">
+  <Tag
+    v-for="(tag, index) in tags"
+    :key="tag"
+    type="primary"
+    closable
+    @close="removeTag(index)"
+  >
+    {{ tag }}
+  </Tag>
+</div>
+
   </div>
 </template>
 
