@@ -2,4 +2,4 @@
 export * from './button'
 export * from './input'
 export * from './tag'
-// export * from './switch'
+export * from './switch'

@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ButtonProps } from './types'
-
 defineOptions({ name: 'MiniButton' })
-
 const props = defineProps<ButtonProps>()
-
 const classes = computed(() => [
   'mini-button',
   `mini-button--${props.type ?? 'default'}`,
@@ -62,11 +59,11 @@ const classes = computed(() => [
   padding: 0 22px;
   font-size: 16px;
 }
+
 .mini-button.is-disabled {
   color: #9ca3af;
   background: #f3f4f6;
   border-color: #d1d5db;
   cursor: not-allowed;
 }
-
 </style>

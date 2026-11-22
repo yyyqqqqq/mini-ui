@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { Button, Input, Tag} from '../src/index'
+import { Button, Input, Tag, Switch } from '../src/index'
 import { ref } from 'vue'
 const name = ref('')
 const maxlength = 10
 const tags = ref(['Vue3', 'TypeScript', 'Vite'])
+// const isOpen = ref(false)
+const switchA = ref(false)
+const switchB = ref(true)
+
+
 
 function removeTag(index: number) {
   tags.value.splice(index, 1)
@@ -66,7 +71,16 @@ function removeTag(index: number) {
     {{ tag }}
   </Tag>
 </div>
-
+<h2>Switch · 基础</h2>
+<div class="row">
+  <Switch v-model="switchA" />
+  <span class="input-count">{{ switchA }}</span>
+</div>
+<h2>Switch · 状态</h2>
+<div class="row">
+  <Switch v-model="switchB" size="small" />
+  <Switch :model-value="true" disabled />
+</div>
   </div>
 </template>
 
