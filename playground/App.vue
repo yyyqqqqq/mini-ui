@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Input, Tag, Switch } from '../src/index'
+import { Button, Input, Tag, Switch, Modal } from '../src/index'
 import { ref } from 'vue'
 const name = ref('')
 const maxlength = 10
@@ -7,6 +7,7 @@ const tags = ref(['Vue3', 'TypeScript', 'Vite'])
 // const isOpen = ref(false)
 const switchA = ref(false)
 const switchB = ref(true)
+const showModal = ref(false)
 
 
 
@@ -81,6 +82,10 @@ function removeTag(index: number) {
   <Switch v-model="switchB" size="small" />
   <Switch :model-value="true" disabled />
 </div>
+  <Button @click="showModal = true">打开弹窗</Button>
+  <Modal v-model="showModal" title="弹窗提示">
+    <p>弹窗内容</p>
+  </Modal>
   </div>
 </template>
 
