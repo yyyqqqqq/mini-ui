@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button, Input, Tag, Switch, Modal } from '../src/index'
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
 const name = ref('')
 const maxlength = 10
 const tags = ref(['Vue3', 'TypeScript', 'Vite'])
@@ -8,13 +8,14 @@ const tags = ref(['Vue3', 'TypeScript', 'Vite'])
 const switchA = ref(false)
 const switchB = ref(true)
 const showModal = ref(false)
-
-
-
+const form = reactive({ username: '', email: '', password: '' })
 function removeTag(index: number) {
   tags.value.splice(index, 1)
 }
-
+function handleSubmit() {
+  console.log('提交的数据:', form)
+  showModal.value = false
+}
 </script>
 
 <template>
@@ -61,31 +62,36 @@ function removeTag(index: number) {
       <Tag size="large">大</Tag>
     </div>
     <h2>Tag · 可关闭</h2>
-<div class="row">
-  <Tag
-    v-for="(tag, index) in tags"
-    :key="tag"
-    type="primary"
-    closable
-    @close="removeTag(index)"
-  >
-    {{ tag }}
-  </Tag>
-</div>
-<h2>Switch · 基础</h2>
-<div class="row">
-  <Switch v-model="switchA" />
-  <span class="input-count">{{ switchA }}</span>
-</div>
-<h2>Switch · 状态</h2>
-<div class="row">
-  <Switch v-model="switchB" size="small" />
-  <Switch :model-value="true" disabled />
-</div>
-  <Button @click="showModal = true">打开弹窗</Button>
-  <Modal v-model="showModal" title="弹窗提示">
-    <p>弹窗内容</p>
-  </Modal>
+    <div class="row">
+      <Tag v-for="(tag, index) in tags" :key="tag" type="primary" closable @close="removeTag(index)">
+        {{ tag }}
+      </Tag>
+    </div>
+    <h2>Switch · 基础</h2>
+    <div class="row">
+      <Switch v-model="switchA" />
+      <span class="input-count">{{ switchA }}</span>
+    </div>
+    <h2>Switch · 状态</h2>
+    <div class="row">
+      <Switch v-model="switchB" size="small" />
+      <Switch :model-value="true" disabled />
+    </div>
+    <h2>Modal · 表单</h2>
+    <div class="row">
+      <Button @click="showModal = true">新建用户</Button>
+    </div>
+    <Modal v-model="showModal" title="新建用户">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <Input v-model="form.username" placeholder="请输入用户名"></Input>
+        <Input v-model="form.email" placeholder="请输入邮箱"></Input>
+        <Input v-model="form.password" placeholder="请输入密码" type="password"></Input>
+      </div>
+      <template #footer>
+        <Button @click="showModal = false">取消</Button>
+        <Button type="primary" @click="handleSubmit">提交</Button>
+      </template>
+    </Modal>
   </div>
 </template>
 

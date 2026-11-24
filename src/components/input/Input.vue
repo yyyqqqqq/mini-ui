@@ -13,7 +13,6 @@ const props = defineProps<InputProps>()
 const showClear = computed(
   () => props.clearable && !props.disabled && model.value.length > 0,
 )
-
 function clear() {
   model.value = ''
 }
@@ -23,7 +22,7 @@ function clear() {
   <div class="mini-input-wrapper">
     <input
       v-model="model"
-      type="text"
+      :type="type ?? 'text'"
       class="mini-input"
       :placeholder="placeholder"
       :disabled="disabled"

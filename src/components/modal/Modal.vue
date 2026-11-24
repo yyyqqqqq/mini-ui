@@ -1,49 +1,53 @@
 <script setup lang="ts">
-import {watch, onMounted, onUnmounted} from 'vue'
-import type {ModalProps} from './types'
+import { watch, onMounted, onUnmounted } from 'vue'
+import type { ModalProps } from './types'
 defineOptions({ name: 'MiniModal' })
-const modal = defineModel<boolean>({default: false})
+const modal = defineModel<boolean>({ default: false })
 const props = withDefaults(defineProps<ModalProps>(), {
   title: '',
   width: '480px',
   maskClosable: true
 })
-function close(){
+function close() {
   modal.value = false
 }
 function handleMaskClick() {
   if (props.maskClosable) close()
 }
-function handleKeydown(e:KeyboardEvent){
-  if(e.key === 'Escape' && modal.value){
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && modal.value) {
     close()
   }
 }
-watch(modal,(open) => {
+watch(modal, (open) => {
   document.body.style.overflow = open ? 'hidden' : ''
 })
 onMounted(() => {
   document.addEventListener('keydown', handleKeydown)
 })
-  onUnmounted(() => {
-    document.removeEventListener('keydown', handleKeydown)
-    document.body.style.overflow = ''
-  })
+onUnmounted(() => {
+  document.removeEventListener('keydown', handleKeydown)
+  document.body.style.overflow = ''
+})
 </script>
 <template>
   <Teleport to="body">
     <Transition name="fade">
-    <div class="mini-modal__mask" v-if="modal" @click.self="handleMaskClick">
-      <div class="mini-modal" :style="{ width }">
-        <header class="mini-modal__header">
-          <span class="mini-modal__title">{{ title }}</span>
-          <button class="mini-modal__close" type="button" @click="close">×</button>
-        </header>
-        <div class="mini-modal__body">
-          <slot />
+      <div class="mini-modal__mask" v-if="modal" @click.self="handleMaskClick">
+        <div class="mini-modal" :style="{ width }">
+          <header class="mini-modal__header">
+            <span class="mini-modal__title">{{ title }}</span>
+            <button class="mini-modal__close" type="button" @click="close">×</button>
+          </header>
+          <div class="mini-modal__body">
+            <slot />
+          </div>
+          <footer v-if="$slots.footer" class="mini-modal__footer">
+            <slot name="footer" />
+          </footer>
+
         </div>
       </div>
-    </div>
     </Transition>
   </Teleport>
 </template>
@@ -121,6 +125,13 @@ onMounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+.mini-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid #e5e7eb;
 }
 
 </style>
