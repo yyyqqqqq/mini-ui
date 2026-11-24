@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {watch, onUnmounted} from 'vue';
+import {watch, onMounted, onUnmounted} from 'vue';
 import type {ModalProps} from './types'
 defineOptions({ name: 'MiniModal' })
 const modal = defineModel<boolean>({default: false})
@@ -14,10 +14,19 @@ function close(){
 function handleMaskClick() {
   if (props.maskClosable) close()
 }
+function handleKeydown(e:KeyboardEvent){
+  if(e.key === 'Escape' && modal.value){
+    close()
+  }
+}
 watch(modal,(open) => {
   document.body.style.overflow = open ? 'hidden' : ''
 })
+onMounted(() => {
+  document.addEventListener('keydown', handleKeydown)
+})
   onUnmounted(() => {
+    document.removeEventListener('keydown', handleKeydown)
     document.body.style.overflow = ''
   })
 </script>
