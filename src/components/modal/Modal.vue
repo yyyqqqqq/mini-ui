@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {watch, onUnmounted} from 'vue';
 import type {ModalProps} from './types'
 defineOptions({ name: 'MiniModal' })
 const modal = defineModel<boolean>({default: false})
@@ -13,16 +14,22 @@ function close(){
 function handleMaskClick() {
   if (props.maskClosable) close()
 }
+watch(modal,(open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+  onUnmounted(() => {
+    document.body.style.overflow = ''
+  })
 </script>
 <template>
   <Teleport to="body">
     <div class="mini-modal__mask" v-if="modal" @click.self="handleMaskClick">
-      <div class="mini-modal" :style="{width}">
-        <header class="mini-modal_header">
-          <span>{{ title }}</span>
-          <button class="mini-modal_close" type="button" @click="close">x</button>
+      <div class="mini-modal" :style="{ width }">
+        <header class="mini-modal__header">
+          <span class="mini-modal__title">{{ title }}</span>
+          <button class="mini-modal__close" type="button" @click="close">×</button>
         </header>
-        <div class="mini-modal_body">
+        <div class="mini-modal__body">
           <slot />
         </div>
       </div>
@@ -38,6 +45,59 @@ function handleMaskClick() {
   align-items: center;
   justify-content: center;
   background: rgb(0 0 0 / 0.45);
+}
+
+.mini-modal {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 64px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.2);
+  overflow: hidden;
+}
+
+.mini-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mini-modal__title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.mini-modal__close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+  color: #9ca3af;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mini-modal__close:hover {
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+.mini-modal__body {
+  padding: 20px;
+  overflow-y: auto;
+  color: #1f2937;
 }
 
 </style>
