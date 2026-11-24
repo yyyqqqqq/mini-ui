@@ -9,10 +9,17 @@ const switchA = ref(false)
 const switchB = ref(true)
 const showModal = ref(false)
 const form = reactive({ username: '', email: '', password: '' })
+const errors = reactive({ username: '', password: '' })
 function removeTag(index: number) {
   tags.value.splice(index, 1)
 }
+function validate() {
+  errors.username = form.username.trim() ? '' : '请输入用户名'
+  errors.password = form.password ? '' : '请输入密码'
+  return !errors.username && !errors.password
+}
 function handleSubmit() {
+  if (!validate()) return
   console.log('提交的数据:', form)
   showModal.value = false
 }
@@ -83,10 +90,24 @@ function handleSubmit() {
     </div>
     <Modal v-model="showModal" title="新建用户">
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <Input v-model="form.username" placeholder="请输入用户名"></Input>
-        <Input v-model="form.email" placeholder="请输入邮箱"></Input>
-        <Input v-model="form.password" placeholder="请输入密码" type="password"></Input>
+        <div class="form-item">
+          <label class="form-label">用户名 <span class="required">*</span></label>
+          <Input v-model="form.username" placeholder="请输入用户名" />
+          <p v-if="errors.username" class="form-error">{{ errors.username }}</p>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">邮箱</label>
+          <Input v-model="form.email" placeholder="请输入邮箱" />
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">密码 <span class="required">*</span></label>
+          <Input v-model="form.password" type="password" placeholder="请输入密码" />
+          <p v-if="errors.password" class="form-error">{{ errors.password }}</p>
+        </div>
       </div>
+
       <template #footer>
         <Button @click="showModal = false">取消</Button>
         <Button type="primary" @click="handleSubmit">提交</Button>
@@ -145,4 +166,26 @@ body {
   line-height: 1;
   color: #9ca3af;
 }
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 13px;
+  color: #374151;
+}
+
+.form-label .required {
+  margin-left: 2px;
+  color: #ef4444;
+}
+
+.form-error {
+  margin: 0;
+  font-size: 12px;
+  color: #ef4444;
+}
+
 </style>
