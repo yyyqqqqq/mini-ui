@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {watch, onMounted, onUnmounted} from 'vue';
+import {watch, onMounted, onUnmounted} from 'vue'
 import type {ModalProps} from './types'
 defineOptions({ name: 'MiniModal' })
 const modal = defineModel<boolean>({default: false})
@@ -32,6 +32,7 @@ onMounted(() => {
 </script>
 <template>
   <Teleport to="body">
+    <Transition name="fade">
     <div class="mini-modal__mask" v-if="modal" @click.self="handleMaskClick">
       <div class="mini-modal" :style="{ width }">
         <header class="mini-modal__header">
@@ -43,6 +44,7 @@ onMounted(() => {
         </div>
       </div>
     </div>
+    </Transition>
   </Teleport>
 </template>
 <style scoped>
@@ -107,6 +109,18 @@ onMounted(() => {
   padding: 20px;
   overflow-y: auto;
   color: #1f2937;
+}
+
+/* 入场和离场期间，都要应用过渡 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+/* 入场的起点、离场的终点：透明 */
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 
 </style>
