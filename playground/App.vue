@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Input, Tag, Switch, Modal } from '../src/index'
+import { Button, Input, Tag, Switch, Modal,Tabs,TabPane } from '../src/index'
 import { ref, reactive } from 'vue'
 const name = ref('')
 const maxlength = 10
@@ -33,9 +33,9 @@ async function handleSubmit() {
     const data = await res.json()
     console.log('服务端返回：', data)
     showModal.value = false
-    } catch (err) {
+  } catch (err) {
     console.error('提交失败：', err)
-    } finally {
+  } finally {
     submitting.value = false
   }
 }
@@ -132,6 +132,13 @@ async function handleSubmit() {
         </Button>
       </template>
     </Modal>
+    <h2>Tabs · 基础</h2>
+    <Tabs>
+      <TabPane name="a" label="标签一">这是标签一的内容</TabPane>
+      <TabPane name="b" label="标签二">这是标签二的内容</TabPane>
+      <TabPane name="c" label="标签三" disabled>禁用的标签</TabPane>
+    </Tabs>
+
   </div>
 </template>
 
