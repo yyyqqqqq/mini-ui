@@ -7,18 +7,23 @@ const classes = computed(() => [
   'mini-button',
   `mini-button--${props.type ?? 'default'}`,
   `mini-button--${props.size ?? 'medium'}`,
-  { 'is-disabled': props.disabled },
+  { 'is-disabled': props.disabled, 'is-loading': props.loading },
 ])
 </script>
 
 <template>
-  <button :class="classes" type="button" :disabled="disabled">
+  <button :class="classes" type="button" :disabled="disabled || loading">
+    <span v-if="loading" class="mini-button__spinner" />
     <slot />
   </button>
 </template>
 
 <style scoped>
 .mini-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   height: 34px;
   padding: 0 16px;
   font-family: inherit;
@@ -66,4 +71,19 @@ const classes = computed(() => [
   border-color: #d1d5db;
   cursor: not-allowed;
 }
+.mini-button__spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: mini-spin 0.8s linear infinite;
+}
+
+@keyframes mini-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 </style>

@@ -18,11 +18,28 @@ function validate() {
   errors.password = form.password ? '' : '请输入密码'
   return !errors.username && !errors.password
 }
-function handleSubmit() {
+const submitting = ref(false)
+async function handleSubmit() {
   if (!validate()) return
-  console.log('提交的数据:', form)
-  showModal.value = false
+  if (submitting.value) return
+  submitting.value = true
+  try {
+    const res = await fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form),
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const data = await res.json()
+    console.log('服务端返回：', data)
+    showModal.value = false
+    } catch (err) {
+    console.error('提交失败：', err)
+    } finally {
+    submitting.value = false
+  }
 }
+
 </script>
 
 <template>
@@ -110,7 +127,9 @@ function handleSubmit() {
 
       <template #footer>
         <Button @click="showModal = false">取消</Button>
-        <Button type="primary" @click="handleSubmit">提交</Button>
+        <Button type="primary" :loading="submitting" @click="handleSubmit">
+          {{ submitting ? '提交中' : '提交' }}
+        </Button>
       </template>
     </Modal>
   </div>
@@ -166,6 +185,7 @@ body {
   line-height: 1;
   color: #9ca3af;
 }
+
 .form-item {
   display: flex;
   flex-direction: column;
@@ -187,5 +207,4 @@ body {
   font-size: 12px;
   color: #ef4444;
 }
-
 </style>

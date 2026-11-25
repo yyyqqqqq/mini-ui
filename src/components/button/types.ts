@@ -5,5 +5,7 @@ export interface ButtonProps {
   size?: 'small' | 'medium' | 'large'
   /** 按钮是否禁用 */
   disabled?: boolean
+  /** 按钮是否加载中 */
+  loading?: boolean
 }
 
