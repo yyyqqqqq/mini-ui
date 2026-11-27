@@ -22,6 +22,8 @@
     "dev": "vite",
     "build": "vite build",
     "type-check": "vue-tsc --noEmit",
+    "check:exports": "node scripts/check-exports.cjs",
+    "check": "npm run check:exports && npm run type-check",
     "preview": "vite preview"
   },
   "peerDependencies": {

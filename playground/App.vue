@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Input, Tag, Switch, Modal,Tabs,TabPane } from '../src/index'
+import { Button, Input, Tag, Switch, Modal, Tabs, TabPane, toast } from '../src/index'
 import { ref, reactive } from 'vue'
 const name = ref('')
 const maxlength = 10
@@ -138,6 +138,14 @@ async function handleSubmit() {
       <TabPane name="b" label="标签二">这是标签二的内容</TabPane>
       <TabPane name="c" label="标签三" disabled>禁用的标签</TabPane>
     </Tabs>
+    <h2>Toast · 函数调用</h2>
+    <div class="row">
+      <Button @click="toast.success('保存成功')">成功</Button>
+      <Button @click="toast.error('网络错误')">错误</Button>
+      <Button @click="toast.warning('操作有风险')">警告</Button>
+      <Button @click="toast.info('这是一条提示')">信息</Button>
+    </div>
+    
 
   </div>
 </template>
