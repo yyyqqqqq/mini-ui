@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Input, Tag, Switch, Modal, Tabs, TabPane, toast, Select } from '../src/index'
+import { Button, Input, Tag, Switch, Modal, Tabs, TabPane, toast, Select, Table } from '../src/index'
 import { ref, reactive } from 'vue'
 const name = ref('')
 const maxlength = 10
@@ -44,6 +44,16 @@ const selectOptions = [
   { label: '选项一', value: 'a' },
   { label: '选项二', value: 'b' },
   { label: '选项三（禁用）', value: 'c', disabled: true },
+]
+const tableColumns = [
+  { key: 'name', title: '姓名' },
+  { key: 'age', title: '年龄', align: 'center' as const },
+  { key: 'address', title: '地址' },
+]
+const tableData = [
+  { name: '张三', age: 28, address: '北京' },
+  { name: '李四', age: 32, address: '太原' },
+  { name: '王五', age: 25, address: '上海' },
 ]
 </script>
 
@@ -156,6 +166,9 @@ const selectOptions = [
       <Select :model-value="'a'" :options="selectOptions" disabled />
       <span class="input-count">当前值：{{ selectValue ?? '未选择' }}</span>
     </div>
+
+    <h2>Table · 基础</h2>
+    <Table :columns="tableColumns" :data="tableData" />
 
 
   </div>
