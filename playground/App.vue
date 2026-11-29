@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Input, Tag, Switch, Modal, Tabs, TabPane, toast } from '../src/index'
+import { Button, Input, Tag, Switch, Modal, Tabs, TabPane, toast, Select } from '../src/index'
 import { ref, reactive } from 'vue'
 const name = ref('')
 const maxlength = 10
@@ -39,7 +39,12 @@ async function handleSubmit() {
     submitting.value = false
   }
 }
-
+const selectValue = ref<string | number>()
+const selectOptions = [
+  { label: '选项一', value: 'a' },
+  { label: '选项二', value: 'b' },
+  { label: '选项三（禁用）', value: 'c', disabled: true },
+]
 </script>
 
 <template>
@@ -145,7 +150,13 @@ async function handleSubmit() {
       <Button @click="toast.warning('操作有风险')">警告</Button>
       <Button @click="toast.info('这是一条提示')">信息</Button>
     </div>
-    
+    <h2>Select · 基础</h2>
+    <div class="row">
+      <Select v-model="selectValue" :options="selectOptions" placeholder="请选择" />
+      <Select :model-value="'a'" :options="selectOptions" disabled />
+      <span class="input-count">当前值：{{ selectValue ?? '未选择' }}</span>
+    </div>
+
 
   </div>
 </template>
