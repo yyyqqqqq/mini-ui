@@ -1,7 +1,35 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import type { TableProps } from './types'
 defineOptions({ name: 'MiniTable' })
-defineProps<TableProps>()
+const props = defineProps<TableProps>()
+const sortKey = ref('')
+const sortOrder = ref<'asc' | 'desc'>('asc')
+function toggleSort(key: string) {
+  if (sortKey.value !== key) {
+    sortKey.value = key
+    sortOrder.value = 'asc'
+  } else {
+    sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc'
+  }
+}
+const sortedData = computed(() => {
+  if (!sortKey.value) return props.data
+  const key = sortKey.value
+  const dir = sortOrder.value === 'asc' ? 1 : -1
+  return [...props.data].sort((a, b) => {
+    const av = a[key]
+    const bv = b[key]
+   // 字符串按中文拼音比较
+    if (typeof av === 'string' && typeof bv === 'string') {
+      return av.localeCompare(bv, 'zh-CN') * dir
+    }
+
+    // 数字等其他类型按大小比较
+    if (av === bv) return 0
+    return av > bv ? dir : -dir
+  })
+})
 </script>
 
 <template>
@@ -9,23 +37,20 @@ defineProps<TableProps>()
     <table class="mini-table">
       <thead>
         <tr>
-          <th
-            v-for="col in columns"
-            :key="col.key"
-            :style="{ width: col.width, textAlign: col.align ?? 'left' }"
-          >
+          <th v-for="col in columns" :key="col.key" :style="{ width: col.width, textAlign: col.align ?? 'left' }"
+            :class="{ 'is-sortable': col.sortable, 'is-sorted': sortKey === col.key }"
+            @click="col.sortable && toggleSort(col.key)">
             {{ col.title }}
+            <span v-if="col.sortable" class="mini-table__arrow">
+              {{ sortKey === col.key ? (sortOrder === 'asc' ? '↑' : '↓') : '↕' }}
+            </span>
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <tr v-for="(row, index) in data" :key="index">
-          <td
-            v-for="col in columns"
-            :key="col.key"
-            :style="{ textAlign: col.align ?? 'left' }"
-          >
+        <tr v-for="(row, index) in sortedData" :key="index">
+          <td v-for="col in columns" :key="col.key" :style="{ textAlign: col.align ?? 'left' }">
             {{ row[col.key] }}
           </td>
         </tr>
@@ -72,5 +97,26 @@ defineProps<TableProps>()
   background: #f9fafb;
 }
 
-</style>
+.mini-table th.is-sortable {
+  cursor: pointer;
+  user-select: none;
+}
 
+.mini-table th.is-sortable:hover {
+  color: #1f2937;
+}
+
+.mini-table__arrow {
+  margin-left: 4px;
+  font-size: 11px;
+  color: #d1d5db;
+}
+
+.mini-table th.is-sortable:hover .mini-table__arrow {
+  color: #9ca3af;
+}
+
+.mini-table th.is-sorted .mini-table__arrow {
+  color: #3b82f6;
+}
+</style>

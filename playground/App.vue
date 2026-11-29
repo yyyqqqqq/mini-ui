@@ -46,8 +46,8 @@ const selectOptions = [
   { label: '选项三（禁用）', value: 'c', disabled: true },
 ]
 const tableColumns = [
-  { key: 'name', title: '姓名' },
-  { key: 'age', title: '年龄', align: 'center' as const },
+  { key: 'name', title: '姓名',sortable: true },
+  { key: 'age', title: '年龄', align: 'center' as const,sortable: true },
   { key: 'address', title: '地址' },
 ]
 const tableData = [

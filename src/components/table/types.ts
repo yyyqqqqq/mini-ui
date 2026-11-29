@@ -7,6 +7,8 @@ export type TableColumn = {
   width?: string
   /** 对齐方式 */
   align?: 'left' | 'center' | 'right'
+  /** 这一列是否可排序 */
+  sortable?: boolean
 }
 
 export type TableProps = {
