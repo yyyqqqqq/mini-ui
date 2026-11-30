@@ -20,7 +20,7 @@ const sortedData = computed(() => {
   return [...props.data].sort((a, b) => {
     const av = a[key]
     const bv = b[key]
-   // 字符串按中文拼音比较
+    // 字符串按中文拼音比较
     if (typeof av === 'string' && typeof bv === 'string') {
       return av.localeCompare(bv, 'zh-CN') * dir
     }
@@ -51,7 +51,8 @@ const sortedData = computed(() => {
       <tbody>
         <tr v-for="(row, index) in sortedData" :key="index">
           <td v-for="col in columns" :key="col.key" :style="{ textAlign: col.align ?? 'left' }">
-            {{ row[col.key] }}
+            <slot v-if="$slots[col.slot!]" :name="col.slot" :row="row" />
+            <template v-else>{{ row[col.key] }}</template>
           </td>
         </tr>
       </tbody>

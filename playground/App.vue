@@ -46,14 +46,15 @@ const selectOptions = [
   { label: '选项三（禁用）', value: 'c', disabled: true },
 ]
 const tableColumns = [
-  { key: 'name', title: '姓名',sortable: true },
-  { key: 'age', title: '年龄', align: 'center' as const,sortable: true },
+  { key: 'name', title: '姓名', sortable: true },
+  { key: 'age', title: '年龄', align: 'center' as const, sortable: true },
   { key: 'address', title: '地址' },
+  { key: 'status', title: '状态', slot: 'statusCell' },
 ]
 const tableData = [
-  { name: '张三', age: 28, address: '北京' },
-  { name: '李四', age: 32, address: '太原' },
-  { name: '王五', age: 25, address: '上海' },
+  { name: '张三', age: 28, address: '北京', status: 1 },
+  { name: '李四', age: 32, address: '太原', status: 0 },
+  { name: '王五', age: 25, address: '上海', status: 1 },
 ]
 </script>
 
@@ -168,7 +169,14 @@ const tableData = [
     </div>
 
     <h2>Table · 基础</h2>
-    <Table :columns="tableColumns" :data="tableData" />
+    <Table :columns="tableColumns" :data="tableData">
+      <template #statusCell="{ row }">
+        <Tag :type="row.status === 1 ? 'success' : 'default'">
+          {{ row.status === 1 ? '在线' : '离线' }}
+        </Tag>
+      </template>
+    </Table>
+
 
 
   </div>

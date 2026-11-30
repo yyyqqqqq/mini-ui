@@ -9,6 +9,8 @@ export type TableColumn = {
   align?: 'left' | 'center' | 'right'
   /** 这一列是否可排序 */
   sortable?: boolean
+   /** 用哪个插槽渲染这一列；不填则显示 row[key] */
+  slot?: string
 }
 
 export type TableProps = {
