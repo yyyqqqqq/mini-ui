@@ -24,7 +24,12 @@
     "type-check": "vue-tsc --noEmit",
     "check:exports": "node scripts/check-exports.cjs",
     "check": "npm run check:exports && npm run type-check",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "build:playground": "vite build --config vite.config.playground.ts",
+    "deploy": "npx vercel --prod --yes"
   },
   "peerDependencies": {
     "vue": "^3.4.0"
@@ -34,6 +39,7 @@
     "typescript": "^6.0.3",
     "vite": "^8.3.8",
     "vite-plugin-dts": "^5.1.2",
+    "vitepress": "^1.6.4",
     "vue": "^3.5.45",
     "vue-tsc": "^3.3.14"
   }
